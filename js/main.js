@@ -646,9 +646,9 @@ function initHeroCanvas() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     return {
       line: isLight ? 'rgba(10, 10, 10, 0.075)' : 'rgba(255, 255, 255, 0.065)',
-      accentLine: 'rgba(255, 115, 4, 0.28)',
+      accentLine: isLight ? 'rgba(0, 145, 210, 0.36)' : 'rgba(0, 191, 255, 0.34)',
       node: isLight ? 'rgba(10, 10, 10, 0.22)' : 'rgba(255, 255, 255, 0.22)',
-      accentNode: 'rgba(255, 115, 4, 0.7)',
+      accentNode: isLight ? 'rgba(0, 145, 210, 0.85)' : 'rgba(0, 191, 255, 0.85)',
     };
   };
 

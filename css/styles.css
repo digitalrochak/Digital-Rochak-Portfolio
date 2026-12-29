@@ -67,7 +67,7 @@
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
   --glow-hero: radial-gradient(circle at 72% 40%, rgba(255, 115, 4, 0.14), rgba(255, 115, 4, 0.02) 45%, transparent 72%);
   --canvas-line: rgba(255, 255, 255, 0.06);
-  --canvas-node: rgba(255, 115, 4, 0.42);
+  --canvas-node: rgba(0, 191, 255, 0.48);
   --grid-dot: rgba(255, 255, 255, 0.06);
   color-scheme: dark;
 }
@@ -94,7 +94,7 @@
   --shadow-lg: 0 24px 60px rgba(10, 10, 10, 0.12);
   --glow-hero: radial-gradient(circle at 72% 40%, rgba(255, 115, 4, 0.11), rgba(255, 115, 4, 0.02) 48%, transparent 74%);
   --canvas-line: rgba(10, 10, 10, 0.07);
-  --canvas-node: rgba(255, 115, 4, 0.48);
+  --canvas-node: rgba(0, 145, 210, 0.5);
   --grid-dot: rgba(10, 10, 10, 0.06);
   color-scheme: light;
 }
