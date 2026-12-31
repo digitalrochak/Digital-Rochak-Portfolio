@@ -492,44 +492,35 @@ function initPreloader() {
   }
 }
 
-/* ---------- 5. THEME TOGGLE (Dark / Light / Deep Sky Blue) ---------- */
+/* ---------- 5. THEME TOGGLE (Light / Dark Mode) ---------- */
 function initThemeToggle() {
   const btn = $('#theme-toggle');
   const label = $('#theme-toggle-label');
   const metaTheme = $('#meta-theme-color');
   const root = document.documentElement;
-  const themes = ['dark', 'light', 'sky'];
-  const themeMeta = {
-    dark: { label: 'Dark', color: '#080808', toast: 'Dark mode', nextLabel: 'light' },
-    light: { label: 'Light', color: '#FAFAFA', toast: 'Light mode', nextLabel: 'deep sky blue' },
-    sky: { label: 'Sky', color: '#040B14', toast: 'Deep Sky Blue mode', nextLabel: 'dark' },
-  };
 
   const applyTheme = (theme) => {
-    const safeTheme = themes.includes(theme) ? theme : 'dark';
-    const info = themeMeta[safeTheme];
-    root.setAttribute('data-theme', safeTheme);
+    root.setAttribute('data-theme', theme);
+    const isLight = theme === 'light';
     if (btn) {
-      btn.setAttribute('aria-label', `Current theme: ${info.label}. Switch to ${info.nextLabel} mode`);
-      btn.setAttribute('title', `Theme: ${info.label} — click for ${info.nextLabel}`);
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     }
-    if (label) label.textContent = info.label;
-    if (metaTheme) metaTheme.setAttribute('content', info.color);
+    if (label) label.textContent = isLight ? 'Light' : 'Dark';
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#FAFAFA' : '#080808');
     try {
-      localStorage.setItem('dr-theme', safeTheme);
+      localStorage.setItem('dr-theme', theme);
     } catch (_) {}
   };
 
-  const current = root.getAttribute('data-theme');
-  applyTheme(themes.includes(current) ? current : 'dark');
+  const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyTheme(current);
 
   if (btn) {
     btn.addEventListener('click', () => {
-      const curr = root.getAttribute('data-theme');
-      const idx = themes.indexOf(curr);
-      const next = themes[(idx + 1) % themes.length];
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(`Switched to ${themeMeta[next].toast}`);
+      showToast(`Switched to ${next} mode`);
     });
   }
 }
@@ -652,28 +643,12 @@ function initHeroCanvas() {
   };
 
   const getColors = () => {
-    const theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'light') {
-      return {
-        line: 'rgba(10, 10, 10, 0.075)',
-        accentLine: 'rgba(0, 145, 210, 0.36)',
-        node: 'rgba(10, 10, 10, 0.22)',
-        accentNode: 'rgba(0, 145, 210, 0.85)',
-      };
-    }
-    if (theme === 'sky') {
-      return {
-        line: 'rgba(120, 205, 255, 0.09)',
-        accentLine: 'rgba(0, 191, 255, 0.44)',
-        node: 'rgba(140, 215, 255, 0.30)',
-        accentNode: 'rgba(0, 191, 255, 0.92)',
-      };
-    }
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     return {
-      line: 'rgba(255, 255, 255, 0.065)',
-      accentLine: 'rgba(0, 191, 255, 0.34)',
-      node: 'rgba(255, 255, 255, 0.22)',
-      accentNode: 'rgba(0, 191, 255, 0.85)',
+      line: isLight ? 'rgba(10, 10, 10, 0.075)' : 'rgba(255, 255, 255, 0.065)',
+      accentLine: isLight ? 'rgba(0, 145, 210, 0.36)' : 'rgba(0, 191, 255, 0.34)',
+      node: isLight ? 'rgba(10, 10, 10, 0.22)' : 'rgba(255, 255, 255, 0.22)',
+      accentNode: isLight ? 'rgba(0, 145, 210, 0.85)' : 'rgba(0, 191, 255, 0.85)',
     };
   };
 

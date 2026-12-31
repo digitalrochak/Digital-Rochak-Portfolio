@@ -6,16 +6,16 @@ A modern, responsive personal portfolio website built with **HTML5**, **CSS3**, 
 - `assets/digital-rochak-logo.jpg` — Exact, unaltered copy of the official Digital Rochak logo (SHA-256 verified byte-for-byte match). Displayed with zero CSS filters, blending, or recoloring in the preloader, header, project showcase, and footer.
 - `assets/rochak-profile.jpg` — Exact, unaltered portrait photo of Rochak featured in the Hero and About sections.
 
-## Color System (3 Switchable Themes)
-| Role | Dark Mode (Default) | Light Mode | Deep Sky Blue Mode |
-| --- | --- | --- | --- |
-| Background | `#080808` | `#FAFAFA` | `#040B14` |
-| Secondary Surface | `#111111` | `#FFFFFF` | `#081423` |
-| Primary Text | `#FFFFFF` | `#0A0A0A` | `#F4F9FF` |
-| Secondary Text | `#A1A1A1` | `#4D4D4D` | `#9CB6CE` |
-| Accent | `#FF7304` (Logo Orange) | `#FF7304` (Logo Orange) | `#00BFFF` (Deep Sky Blue) |
-| Accessible Accent Text | `#FF8726` | `#C44E00` | `#38CCFF` |
-| Border | `#262626` | `#E3E3DE` | `#152C47` |
+## Color System (Derived Directly from Logo)
+| Role | Dark Mode (Default) | Light Mode |
+| --- | --- | --- |
+| Background | `#080808` | `#FAFAFA` |
+| Secondary Surface | `#111111` | `#FFFFFF` |
+| Primary Text | `#FFFFFF` | `#0A0A0A` |
+| Secondary Text | `#A1A1A1` | `#4D4D4D` |
+| Brand Accent (Logo Orange) | `#FF7304` | `#FF7304` |
+| Accessible Accent Text | `#FF8726` | `#C44E00` |
+| Border | `#262626` | `#E3E3DE` |
 
 Typography uses **Space Grotesk** (display headings), **Inter** (UI & body text), and **JetBrains Mono** (section indices and technical tags).
 
